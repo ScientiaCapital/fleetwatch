@@ -163,7 +163,7 @@ def test_the_nightly_sweep_in_spanish_and_in_english():
         back_online=("Sala D",),
     )
     assert render_sweep(s, "es").splitlines() == [
-        "*Revisión nocturna* · 5 equipos, 3 en línea",
+        "*Revisión nocturna* · 5 dispositivos, 3 en línea",
         "• Sin conexión (2): Sala A, Sala B",
         "• Con firmware atrasado (1): Sala C (4.24.5; el más reciente 4.24.6)",
         "• Desde la última revisión, ahora sin conexión: Sala B; de vuelta en línea: Sala D",
