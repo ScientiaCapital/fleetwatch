@@ -383,7 +383,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "connect.already": {
         "en": "You're already signed in. Checking that it still works.",
-        "es": "Ya iniciaste sesión. Verificando que siga funcionando.",
+        "es": "Ya iniciaste sesión. Revisando que siga funcionando.",
     },
     "connect.stale": {
         "en": "That sign-in no longer works. Signing in again.",
@@ -399,7 +399,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "The sign-in did not finish ({why}). Run  fleetwatch connect  to try again.",
         "es": "El inicio de sesión no terminó ({why}). Ejecuta  fleetwatch connect  para intentarlo de nuevo.",
     },
-    "connect.step3": {"en": "Step 3 of 3: Check", "es": "Paso 3 de 3: Verificación"},
+    "connect.step3": {"en": "Step 3 of 3: Check", "es": "Paso 3 de 3: Revisión"},
     "connect.no_devices": {
         "en": "You're signed in, but this team has no devices. Most often that's the wrong team or the wrong region. "
         "Run  fleetwatch connect  again to pick another.",
@@ -444,7 +444,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     "login.sandbox": {
         "en": "Signed in to the sandbox team. It has {n} devices. Token saved to {where}.\n"
         "Only v0.2 changes a person approves use this sign-in; the heartbeat never loads it.",
-        "es": "Sesión iniciada en el team de pruebas. Tiene {n} dispositivos. Token guardado en {where}.\n"
+        "es": "Sesión iniciada en el team del sandbox. Tiene {n} dispositivos. Token guardado en {where}.\n"
         "Solo los cambios de la v0.2 que una persona aprueba usan esta sesión; el heartbeat nunca la carga.",
     },
     "login.issuer_none_browser": {
@@ -473,7 +473,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "copiado podría funcionar hasta que expire.",
     },
     "logout.done": {"en": "Signed out.", "es": "Sesión cerrada."},
-    "logout.sandbox_prefix": {"en": "Sandbox sign-in: ", "es": "Sesión del team de pruebas: "},
+    "logout.sandbox_prefix": {"en": "Sandbox sign-in: ", "es": "Sesión del sandbox: "},
     # --- fleetwatch doctor: row names, then details. OK/WARN/FAIL/INFO stay as they are (exit codes, tests). -----
     "doctor.name.version": {"en": "Version", "es": "Versión"},
     "doctor.name.policy": {"en": "Policy", "es": "Política"},

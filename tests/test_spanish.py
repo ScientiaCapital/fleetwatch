@@ -303,7 +303,7 @@ def test_connect_in_spanish_keeps_commands_and_urls_as_typed(tmp_path, monkeypat
         "1) Norteamérica",
         "2) Europa",
         "Paso 2 de 3: Inicia sesión",
-        "Paso 3 de 3: Verificación",
+        "Paso 3 de 3: Revisión",
         "Conectado. Tu team tiene 12 dispositivos.",
         "fleetwatch digest",
         "fleetwatch doctor",
