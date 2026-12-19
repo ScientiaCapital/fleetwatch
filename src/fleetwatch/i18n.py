@@ -148,7 +148,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     },
     "scan.firmware.what": {
         "en": "{name} runs firmware {firmware}; others like it run {newest}",
-        "es": "{name} usa el firmware {firmware}; otros equipos iguales usan {newest}",
+        "es": "{name} usa el firmware {firmware}; otros dispositivos iguales usan {newest}",
     },
     "scan.firmware.impact": {
         "en": "Works fine today; keeps the fleet consistent",
@@ -299,7 +299,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     # --- the nightly sweep and history -------------------------------------------------------------------------
     "sweep.head": {
         "en": "*Nightly sweep* · {devices} devices, {online} online",
-        "es": "*Revisión nocturna* · {devices} equipos, {online} en línea",
+        "es": "*Revisión nocturna* · {devices} dispositivos, {online} en línea",
     },
     "sweep.offline": {"en": "• Offline ({n}): {names}", "es": "• Sin conexión ({n}): {names}"},
     "sweep.behind": {
@@ -323,7 +323,7 @@ MESSAGES: dict[str, dict[str, str]] = {
         "es": "Todavía no hay historial. Empieza con el primer heartbeat.",
     },
     "history.head": {"en": "History since {since} (now {now})", "es": "Historial desde {since} (ahora {now})"},
-    "history.fleet": {"en": "{size} devices, {span} online", "es": "{size} equipos, {span} en línea"},
+    "history.fleet": {"en": "{size} devices, {span} online", "es": "{size} dispositivos, {span} en línea"},
     "history.digest.one": {"en": "1 digest", "es": "1 resumen"},
     "history.digest.many": {"en": "{n} digests", "es": "{n} resúmenes"},
     "history.readiness.one": {"en": "1 readiness check", "es": "1 revisión previa al evento"},
@@ -336,7 +336,7 @@ MESSAGES: dict[str, dict[str, str]] = {
     "page.title": {"en": "Ask Fleetwatch", "es": "Pregúntale a Fleetwatch"},
     "page.sub": {
         "en": "Read-only. Answers come from the last heartbeat; nothing here changes a device.",
-        "es": "Solo lectura. Las respuestas vienen del último heartbeat; nada aquí cambia un equipo.",
+        "es": "Solo lectura. Las respuestas vienen del último heartbeat; nada aquí cambia un dispositivo.",
     },
     "page.attention": {"en": "What needs attention?", "es": "¿Qué necesita atención?"},
     "page.offline": {"en": "What's offline?", "es": "¿Qué está sin conexión?"},
