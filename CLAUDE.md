@@ -41,10 +41,12 @@ and mocks: no sandbox sign-in, no write and no model API call has been made. Dev
 write lists but none can be proposed; the fence they need is designed in `docs/design/group-writes.md` and not built.
 
 `language: es` in `policy.yaml` puts findings, the digest, the Ready lines, `ask` and its page, the sweep, history,
-notes, `status` and `doctor` in Spanish (`src/fleetwatch/i18n.py`). Still English: the `connect`, `login` and `logout`
-lines, the one-line notes from `digest`, `sweep` and `approve`, CLI help and errors, and the licensing footer. The
-approve page follows the browser's language.
-`scripts/redact_loop/` is a local, human-gated loop that scores `redact.py`; its dev set has gaps it hasn't closed yet.
+notes, `status`, `doctor`, and the `connect`, `login` and `logout` lines in Spanish (`src/fleetwatch/i18n.py`). Still
+English: the one-line notes from `digest`, `sweep` and `approve`, the sandbox refusal lines, CLI help and errors, and the
+licensing footer. The approve page follows the browser's language.
+`scripts/redact_loop/` is a local, human-gated loop that scores `redact.py`; its dev set holds three leaking shapes
+(escaped `https:\/\/` credentials, a fullwidth colon in a quoted key, a tableless `password | value`). Closing them needs
+a hidden gate set kept outside the repo, which doesn't exist yet.
 
 Open: #13 (what `iss` the sign-in reports), #15 installer on a real Pi 5 and Mac mini, #25 voice (not built), #82 local
 model, #59 (a read-only sign-in scope, waiting on Epiphan), #174 (a signed Keychain helper; until then Fleetwatch runs
