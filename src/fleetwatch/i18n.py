@@ -608,36 +608,36 @@ MESSAGES: dict[str, dict[str, str]] = {
     "doctor.fence.invalid.one": {
         "en": "{n} entry in FLEETWATCH_WRITE_DEVICE_IDS isn't a device ID ({shown}). List master device IDs only, "
         "comma-separated: 8 to 32 characters, 0-9 and a-f. A channel ID such as 0a1b2c3d-1 doesn't go here.",
-        "es": "{n} entrada de FLEETWATCH_WRITE_DEVICE_IDS no es un ID de equipo ({shown}). Escribe solo IDs de "
-        "equipo principales, separados por comas: de 8 a 32 caracteres, 0-9 y a-f. Un ID de canal como "
+        "es": "{n} entrada de FLEETWATCH_WRITE_DEVICE_IDS no es un ID de dispositivo ({shown}). Escribe solo IDs de "
+        "dispositivo principales, separados por comas: de 8 a 32 caracteres, 0-9 y a-f. Un ID de canal como "
         "0a1b2c3d-1 no va aquí.",
     },
     "doctor.fence.invalid.many": {
         "en": "{n} entries in FLEETWATCH_WRITE_DEVICE_IDS aren't a device ID ({shown}). List master device IDs only, "
         "comma-separated: 8 to 32 characters, 0-9 and a-f. A channel ID such as 0a1b2c3d-1 doesn't go here.",
-        "es": "{n} entradas de FLEETWATCH_WRITE_DEVICE_IDS no son IDs de equipo ({shown}). Escribe solo IDs de "
-        "equipo principales, separados por comas: de 8 a 32 caracteres, 0-9 y a-f. Un ID de canal como "
+        "es": "{n} entradas de FLEETWATCH_WRITE_DEVICE_IDS no son IDs de dispositivo ({shown}). Escribe solo IDs de "
+        "dispositivo principales, separados por comas: de 8 a 32 caracteres, 0-9 y a-f. Un ID de canal como "
         "0a1b2c3d-1 no va aquí.",
     },
     "doctor.fence.unset": {
         "en": "autonomy: propose needs a fence, or every change is refused: list the sandbox devices in "
         "FLEETWATCH_WRITE_DEVICE_IDS (or set FLEETWATCH_WRITE_TEAM_ID)",
-        "es": "autonomy: propose necesita un límite, o se rechaza todo cambio: escribe los equipos del sandbox en "
+        "es": "autonomy: propose necesita un límite, o se rechaza todo cambio: escribe los dispositivos del sandbox en "
         "FLEETWATCH_WRITE_DEVICE_IDS (o configura FLEETWATCH_WRITE_TEAM_ID)",
     },
     "doctor.fence.team_only": {
         "en": "only a team ID is set. Epiphan may not report one, and then every change is refused: also list the "
         "sandbox devices in FLEETWATCH_WRITE_DEVICE_IDS",
         "es": "solo hay un ID de team. Puede que Epiphan no informe ninguno, y entonces se rechaza todo cambio: "
-        "escribe también los equipos del sandbox en FLEETWATCH_WRITE_DEVICE_IDS",
+        "escribe también los dispositivos del sandbox en FLEETWATCH_WRITE_DEVICE_IDS",
     },
     "doctor.fence.ok.one": {
         "en": "{n} sandbox device on the allowlist",
-        "es": "{n} equipo del sandbox en la lista permitida",
+        "es": "{n} dispositivo del sandbox en la lista permitida",
     },
     "doctor.fence.ok.many": {
         "en": "{n} sandbox devices on the allowlist",
-        "es": "{n} equipos del sandbox en la lista permitida",
+        "es": "{n} dispositivos del sandbox en la lista permitida",
     },
     "doctor.fence.team_too": {"en": "; a team ID is also set", "es": "; también hay un ID de team"},
     "doctor.state_dir.unwritable": {"en": "{d} is not writable", "es": "no se puede escribir en {d}"},

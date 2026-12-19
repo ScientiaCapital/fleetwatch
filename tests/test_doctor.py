@@ -513,7 +513,7 @@ def test_doctor_in_spanish_keeps_commands_and_says_plurals(tmp_path):
     s = settings(tmp_path, policy_file=p, write_device_ids="0a1b2c3d, 0e0f1a2b")
     assert by_name(run_checks(s, reach=lambda url: True, service=lambda: (OK, "running"), lang="es"))[
         "Límite de cambios"
-    ].detail == ("2 equipos del sandbox en la lista permitida")
+    ].detail == ("2 dispositivos del sandbox en la lista permitida")
 
 
 def test_doctor_in_spanish_passes_errors_through_as_written(tmp_path):
