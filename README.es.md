@@ -34,7 +34,7 @@ guarda sí puede escribir, así que usa una cuenta con el mínimo acceso.
 | | |
 |---|---|
 | Resumen tranquilo | Publica solo cuando algo cambia. Cada problema se publica una vez, se recuerda como máximo cada cuatro horas y se cierra con Back to normal. |
-| Ready o Not ready | 30 minutos antes de cada evento, una línea por sala: Ready, Ready with notes o Not ready. ¿Hay imagen?, ¿el equipo está en línea? Si cambia antes de que empiece, se vuelve a publicar. |
+| Ready o Not ready | 30 minutos antes de cada evento, una línea por sala: Ready, Ready with notes o Not ready. ¿Hay imagen?, ¿el dispositivo está en línea? Si cambia antes de que empiece, se vuelve a publicar. |
 | Rechaza la escritura en el código | El cliente rechaza las herramientas de escritura antes de que salga cualquier solicitud. El inicio de sesión guardado sí puede escribir, porque Epiphan Edge no tiene uno de solo lectura, así que usa una cuenta con el mínimo acceso. |
 | Hecho para una Pi o una Mac mini | Instalación en una línea como servicio systemd o launchd, o con Docker. |
 | `fleetwatch doctor` | Una línea por revisión: versión, política, protección, ocultación de secretos, inicio de sesión, carpeta de estado, Slack y Teams, red y servicio. |
@@ -103,11 +103,11 @@ uv run fleetwatch digest --replay tests/fixtures
 uv run fleetwatch digest --replay tests/fixtures/calm   # una flota tranquila: All clear y una revisión Ready
 ```
 
-Con tu propio equipo:
+Con tu propio team:
 
 ```bash
 cp .env.example .env            # token del bot de Slack y canal; sin token, imprime en la consola
-uv run fleetwatch connect       # primer uso guiado: tu región, inicio de sesión en Epiphan Edge y una revisión de que el equipo muestra dispositivos
+uv run fleetwatch connect       # primer uso guiado: tu región, inicio de sesión en Epiphan Edge y una revisión de que el team muestra dispositivos
 uv run fleetwatch digest        # un ciclo: imprime o publica el resumen
 uv run fleetwatch digest --capture ~/fleetwatch-capture   # además guarda lo que leyó, sin secretos, como muestra de replay
 uv run fleetwatch run           # sigue ejecutándose, cada tres minutos
@@ -190,11 +190,11 @@ mientras ejecutas `fleetwatch ask --serve`. Solo se conecta hacia afuera, a tu r
 Oculta los secretos de cada resultado antes de procesarlo, guardarlo, registrarlo o publicarlo. La ocultación de
 secretos es una barrera real: algunas herramientas de lectura (`get_stream_endpoint`, `get_stream_endpoints`,
 `get_channel_image`) pueden devolver secretos, y solo detecta los formatos que conoce. Trata los nombres de
-equipos y eventos como datos no confiables. El token de OAuth se renueva solo y se guarda en el Llavero de macOS,
+dispositivos y eventos como datos no confiables. El token de OAuth se renueva solo y se guarda en el Llavero de macOS,
 cifrado con `systemd-creds` o en un archivo con permisos `600`.
 
 Epiphan Edge no tiene un inicio de sesión de solo lectura: el token puede hacer todo lo que la cuenta de Edge puede
-hacer en ese equipo de trabajo. Fleetwatch nunca usa ese poder, porque la protección rechaza toda herramienta de
+hacer en ese team. Fleetwatch nunca usa ese poder, porque la protección rechaza toda herramienta de
 escritura, pero un token robado sí podría. Así que inicia sesión con una cuenta dedicada que tenga el mínimo acceso
 que aún vea las salas que vigilas, y trata el token como una contraseña. `fleetwatch doctor` te lo recuerda siempre
 que hay una sesión guardada.
@@ -206,7 +206,7 @@ en [SECURITY.md](SECURITY.md) (en inglés). Reporta vulnerabilidades en privado 
 ### Asistente (v0.2, opcional)
 
 Incluido en la versión 0.1.0, pero apagado por defecto, y probado solo con simulaciones: un servidor de Epiphan simulado
-y un modelo simulado. No se ha ejecutado con un equipo real ni con la API real de Anthropic.
+y un modelo simulado. No se ha ejecutado con un team real ni con la API real de Anthropic.
 
 Si configuras `FLEETWATCH_ANTHROPIC_API_KEY`, `fleetwatch ask` usa Claude Haiku 5.5 para responder en palabras
 simples, en inglés o en español. Lee la flota con la misma protección de solo lectura. No puede cambiar nada. Cuando
@@ -214,15 +214,15 @@ simples, en inglés o en español. Lee la flota con la misma protección de solo
 
 - Una persona aprueba cada cambio, uno por uno, en una página local: `fleetwatch approve --serve`. Ver
   [Approving changes](docs/approving-changes.md) (en inglés).
-- Los cambios se ejecutan solo en un equipo de pruebas (sandbox), con un inicio de sesión aparte
+- Los cambios se ejecutan solo en un team del sandbox, con un inicio de sesión aparte
   (`fleetwatch login --sandbox`). Epiphan indica que las llamadas de escritura necesitan un plan Epiphan Edge Premium,
-  así que ese equipo debe tenerlo.
+  así que ese team debe tenerlo.
 - Cada aprobación sirve una sola vez, vence a los cinco minutos y queda ligada a la herramienta y a los argumentos
   exactos.
 - Las herramientas disruptivas, como un reinicio o una actualización de firmware, se rechazan cerca de un evento
   programado o mientras una sala graba, incluso con aprobación.
 
-Cuando está activo, tu pregunta y los datos de la flota, con los secretos ocultos y con los nombres de equipos, canales
+Cuando está activo, tu pregunta y los datos de la flota, con los secretos ocultos y con los nombres de dispositivos, canales
 y eventos, se envían a la API de Anthropic. Para apagarlo, deja vacía `FLEETWATCH_ANTHROPIC_API_KEY`, o usa
 `ask --no-ai` para una sola pregunta. Si no se puede llegar a la API, `ask` da la respuesta por palabras clave y lo
 dice. `fleetwatch doctor` muestra si el asistente está activo. El modelo de confianza y sus límites conocidos están en
@@ -243,12 +243,12 @@ asistentes de IA deben leer [AGENTS.md](AGENTS.md). Las preguntas e ideas van en
 ## Estado
 
 La versión 0.1.0 ya está publicada. Las pruebas unitarias y de replay pasan. Fleetwatch ya hizo una ejecución en vivo, de solo
-lectura, contra un equipo real y una ejecución larga y estable después. El agente no se deja corriendo y la próxima
+lectura, contra un team real y una ejecución larga y estable después. El agente no se deja corriendo y la próxima
 ejecución en vivo requiere un inicio de sesión nuevo. Lo que sigue está
 en los hitos [Sprint 2](https://github.com/ScientiaCapital/fleetwatch/milestone/1) y
 [Sprint 3](https://github.com/ScientiaCapital/fleetwatch/milestone/2), incluida una interfaz de voz que aún no
 existe. El asistente opcional que propone cambios para que una persona los apruebe está incluido en la versión 0.1.0, pero
-apagado por defecto, y su conexión al chat sigue en curso. No se ha probado con un equipo real. No ejecutará acciones
+apagado por defecto, y su conexión al chat sigue en curso. No se ha probado con un team real. No ejecutará acciones
 disruptivas sin supervisión. La protección, la ejecución en seco y la ocultación de secretos se quedan.
 
 ## Agradecimientos
