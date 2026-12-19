@@ -53,7 +53,7 @@ def _sandbox_store(settings: Settings):
     return sandbox_store(settings)
 
 
-async def _login(settings: Settings, sandbox: bool = False) -> int:
+async def _login(settings: Settings, sandbox: bool = False, lang: str = "en") -> int:
     """Sign in. `sandbox`: the v0.2 sandbox sign-in, in its own token slot, never the normal one or its static
     token. The same OAuth flow; only where the token is kept differs."""
     if sandbox:
@@ -73,25 +73,30 @@ async def _login(settings: Settings, sandbox: bool = False) -> int:
     n = len(fleet.get("devices", fleet)) if isinstance(fleet, (dict, list)) else 0
     if sandbox:
         _refuse_overlapping_sandbox(settings, fleet)
-        print(
-            f"Signed in to the sandbox team. It has {n} devices. Token saved to {store.where}.\n"
-            "Only v0.2 changes a person approves use this sign-in; the heartbeat never loads it."
-        )
+        print(t(lang, "login.sandbox", n=n, where=store.where))
     else:
-        print(f"Signed in. This team has {n} devices. Token saved to {store.where}.")
-    print(_issuer_line(getattr(client, "sign_in_redirect", None)))
+        print(t(lang, "login.signed_in", n=n, where=store.where))
+    print(_issuer_line(getattr(client, "sign_in_redirect", None), lang))
     return n
 
 
-def _issuer_line(redirect: AuthorizationCodeResult | None) -> str:
+def _policy_language(settings: Settings) -> str:
+    """The policy's language, or English when policy.yaml can't be read (sign-in and doctor must still work)."""
+    try:
+        return load_policy(settings.policy_file).language
+    except Exception:  # noqa: BLE001
+        return "en"
+
+
+def _issuer_line(redirect: AuthorizationCodeResult | None, lang: str = "en") -> str:
     """The RFC 9207 `iss` the sign-in redirect reported (#13). It came from a URL, so it goes through redact()."""
     from fleetwatch.redact import redact
 
     if redirect is None:
-        return "Sign-in issuer: no browser sign-in this time; the saved sign-in was used"
+        return t(lang, "login.issuer_none_browser")
     if redirect.iss:
-        return f"Sign-in issuer: {redact(redirect.iss)}"
-    return "Sign-in issuer: the redirect sent none"
+        return t(lang, "login.issuer", iss=redact(redirect.iss))
+    return t(lang, "login.issuer_none")
 
 
 def _signed_in(settings: Settings) -> bool:
@@ -106,60 +111,47 @@ async def _read_count(settings: Settings) -> int:
     return len(fleet.get("devices", fleet)) if isinstance(fleet, (dict, list)) else 0
 
 
-async def _connect(settings: Settings, region: str | None = None, *, ask=input, env_path: Path = Path(".env")) -> None:
+async def _connect(
+    settings: Settings, region: str | None = None, *, ask=input, env_path: Path = Path(".env"), lang: str = "en"
+) -> None:
     """The guided first run: pick the region, sign in, check the team shows devices, say what to do next."""
     from fleetwatch import connect as c
     from fleetwatch.redact import redact
 
-    print("Step 1 of 3: Your region")
-    url = c.REGIONS[region][1] if region else c.choose_region(settings.epiphan_mcp_url, ask, print)
+    print(t(lang, "connect.step1"))
+    url = c.REGIONS[region][1] if region else c.choose_region(settings.epiphan_mcp_url, ask, print, lang)
     chosen = settings.model_copy(update={"epiphan_mcp_url": url})
     switched = url != settings.epiphan_mcp_url
     if switched:
         c.set_env_url(env_path, url)
-    print(f"Using {url}\n")
+    print(f"{t(lang, 'connect.using', url=url)}\n")
 
-    print("Step 2 of 3: Sign in")
+    print(t(lang, "connect.step2"))
     devices: int | None = None
     if _signed_in(settings):
         if switched:
-            print("You picked another region, so the old sign-in goes and you sign in again.")
-            print(_logout(settings))
+            print(t(lang, "connect.region_switched"))
+            print(_logout(settings, lang=lang))
         else:
-            print("You're already signed in. Checking that it still works.")
+            print(t(lang, "connect.already"))
             try:
                 devices = await _read_count(chosen)
             except Exception:  # noqa: BLE001 - any failure here just means: sign in again
-                print("That sign-in no longer works. Signing in again.")
+                print(t(lang, "connect.stale"))
     if devices is None:
-        print(
-            "A browser opens. Sign in with your Epiphan Edge account, then pick the team with the rooms you want "
-            "to watch. (No browser on this machine? It prints a link: open it on any device.)"
-        )
+        print(t(lang, "connect.browser"))
         try:
-            devices = await _login(chosen)
+            devices = await _login(chosen, lang=lang)
         except Exception as e:  # noqa: BLE001 - plain words for a first-time user, never a traceback
-            print(
-                f"The sign-in did not finish ({redact(str(e)) or type(e).__name__}). Run  fleetwatch connect  to try again."
-            )
+            print(t(lang, "connect.failed", why=redact(str(e)) or type(e).__name__))
             raise SystemExit(1) from None
 
-    print("\nStep 3 of 3: Check")
+    print(f"\n{t(lang, 'connect.step3')}")
     if devices == 0:
-        print(
-            "You're signed in, but this team has no devices. Most often that's the wrong team or the wrong region. "
-            "Run  fleetwatch connect  again to pick another."
-        )
+        print(t(lang, "connect.no_devices"))
         return
-    print(f"Connected. Your team has {devices} devices.")
-    print(
-        "\nNext:\n"
-        "  fleetwatch digest   reads your fleet once and shows what Fleetwatch would post\n"
-        "  fleetwatch doctor   checks the setup\n"
-        "  deploy/install.sh   keeps Fleetwatch running in the background\n"
-        "\nTip: sign in with an account made for Fleetwatch, with the least access that still sees your rooms. "
-        "Epiphan's sign-in can't be limited to reading (docs/sign-in.md)."
-    )
+    print(t(lang, "connect.connected", n=devices))
+    print(t(lang, "connect.next"))
 
 
 def _refuse_overlapping_sandbox(settings: Settings, raw: Any) -> None:
@@ -203,16 +195,16 @@ def _refuse_sandbox(settings: Settings, why: str) -> None:
     raise SystemExit(2)
 
 
-def _logout(settings: Settings, sandbox: bool = False) -> str:
+def _logout(settings: Settings, sandbox: bool = False, lang: str = "en") -> str:
     """Ask Epiphan to revoke the token (RFC 7009) when it offers that, then always delete it here. Revocation never
     stops the sign-out: whatever happens on the network, the store is cleared and a plain message comes back.
     `sandbox`: sign out of the sandbox slot only; the normal sign-in stays."""
     if sandbox:
-        return "Sandbox sign-in: " + _logout_store(_sandbox_store(settings))
-    return _logout_store(make_token_store(settings.token_store, settings.token_file))
+        return t(lang, "logout.sandbox_prefix") + _logout_store(_sandbox_store(settings), lang)
+    return _logout_store(make_token_store(settings.token_store, settings.token_file), lang)
 
 
-def _logout_store(store) -> str:
+def _logout_store(store, lang: str = "en") -> str:
     from fleetwatch.epiphan import auth
     from fleetwatch.redact import redact
 
@@ -223,15 +215,12 @@ def _logout_store(store) -> str:
     finally:
         store.clear()
     if result.outcome == "revoked":
-        return "Signed out. Epiphan revoked the token."
+        return t(lang, "logout.revoked")
     if result.outcome == "no_endpoint":
-        return "Signed out on this machine. Epiphan doesn't offer token revocation, so a copied token works until it expires."
+        return t(lang, "logout.no_endpoint")
     if result.outcome == "failed":
-        return (
-            f"Signed out on this machine. Epiphan didn't confirm the revocation ({result.reason}), "
-            "so a copied token may work until it expires."
-        )
-    return "Signed out."
+        return t(lang, "logout.failed", reason=result.reason)
+    return t(lang, "logout.done")
 
 
 async def _digest(settings: Settings, replay: str | None, capture: str | None = None) -> None:
@@ -657,11 +646,11 @@ def main() -> None:
     configure_logging(args.verbose)  # redacted, and the MCP/HTTP libraries stay at WARNING even with -v
     settings = Settings()
     if args.command == "connect":
-        asyncio.run(_connect(settings, args.region))
+        asyncio.run(_connect(settings, args.region, lang=_policy_language(settings)))
     elif args.command == "login":
-        asyncio.run(_login(settings, args.sandbox))
+        asyncio.run(_login(settings, args.sandbox, _policy_language(settings)))
     elif args.command == "logout":
-        print(_logout(settings, args.sandbox))
+        print(_logout(settings, args.sandbox, _policy_language(settings)))
     elif args.command == "digest":
         asyncio.run(_digest(settings, args.replay, args.capture))
     elif args.command == "ask":
@@ -685,10 +674,9 @@ def main() -> None:
     elif args.command == "doctor":
         from fleetwatch.doctor import exit_code, print_report, run_checks
 
-        try:
-            lang = load_policy(settings.policy_file).language
-        except Exception:  # noqa: BLE001  (doctor still runs, in English; its Policy row reports the error)
-            lang = "en"
+        lang = _policy_language(
+            settings
+        )  # doctor still runs in English if the policy is broken; its Policy row says why
         checks = run_checks(settings, lang=lang)
         print_report(checks, lang=lang)
         raise SystemExit(exit_code(checks))

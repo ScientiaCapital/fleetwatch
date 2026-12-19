@@ -373,6 +373,107 @@ MESSAGES: dict[str, dict[str, str]] = {
         "en": "Last heartbeat {ago} min ago; expected every {mins} min",
         "es": "Último heartbeat hace {ago} min; se espera uno cada {mins} min",
     },
+    # --- fleetwatch connect, login and logout. Command names stay as typed, in both languages. -------------------
+    "connect.step1": {"en": "Step 1 of 3: Your region", "es": "Paso 1 de 3: Tu región"},
+    "connect.using": {"en": "Using {url}", "es": "Usando {url}"},
+    "connect.step2": {"en": "Step 2 of 3: Sign in", "es": "Paso 2 de 3: Inicia sesión"},
+    "connect.region_switched": {
+        "en": "You picked another region, so the old sign-in goes and you sign in again.",
+        "es": "Elegiste otra región, así que se borra la sesión anterior y vuelves a iniciar sesión.",
+    },
+    "connect.already": {
+        "en": "You're already signed in. Checking that it still works.",
+        "es": "Ya iniciaste sesión. Verificando que siga funcionando.",
+    },
+    "connect.stale": {
+        "en": "That sign-in no longer works. Signing in again.",
+        "es": "Esa sesión ya no funciona. Iniciando sesión de nuevo.",
+    },
+    "connect.browser": {
+        "en": "A browser opens. Sign in with your Epiphan Edge account, then pick the team with the rooms you want "
+        "to watch. (No browser on this machine? It prints a link: open it on any device.)",
+        "es": "Se abre un navegador. Inicia sesión con tu cuenta de Epiphan Edge y elige el team con las salas que "
+        "quieres vigilar. (¿No hay navegador en esta máquina? Se imprime un enlace: ábrelo en cualquier dispositivo.)",
+    },
+    "connect.failed": {
+        "en": "The sign-in did not finish ({why}). Run  fleetwatch connect  to try again.",
+        "es": "El inicio de sesión no terminó ({why}). Ejecuta  fleetwatch connect  para intentarlo de nuevo.",
+    },
+    "connect.step3": {"en": "Step 3 of 3: Check", "es": "Paso 3 de 3: Verificación"},
+    "connect.no_devices": {
+        "en": "You're signed in, but this team has no devices. Most often that's the wrong team or the wrong region. "
+        "Run  fleetwatch connect  again to pick another.",
+        "es": "Iniciaste sesión, pero este team no tiene dispositivos. Lo más común es que sea el team o la región "
+        "equivocados. Ejecuta  fleetwatch connect  de nuevo para elegir otro.",
+    },
+    "connect.connected": {
+        "en": "Connected. Your team has {n} devices.",
+        "es": "Conectado. Tu team tiene {n} dispositivos.",
+    },
+    "connect.next": {
+        "en": "\nNext:\n"
+        "  fleetwatch digest   reads your fleet once and shows what Fleetwatch would post\n"
+        "  fleetwatch doctor   checks the setup\n"
+        "  deploy/install.sh   keeps Fleetwatch running in the background\n"
+        "\nTip: sign in with an account made for Fleetwatch, with the least access that still sees your rooms. "
+        "Epiphan's sign-in can't be limited to reading (docs/sign-in.md).",
+        "es": "\nSiguiente:\n"
+        "  fleetwatch digest   lee tu flota una vez y muestra lo que Fleetwatch publicaría\n"
+        "  fleetwatch doctor   revisa la configuración\n"
+        "  deploy/install.sh   mantiene Fleetwatch funcionando en segundo plano\n"
+        "\nConsejo: inicia sesión con una cuenta creada para Fleetwatch, con el menor acceso que aún vea tus salas. "
+        "El inicio de sesión de Epiphan no se puede limitar a solo lectura (docs/sign-in.md).",
+    },
+    "connect.where": {
+        "en": "Where is your Epiphan Edge account? Check the web address you sign in at.",
+        "es": "¿Dónde está tu cuenta de Epiphan Edge? Fíjate en la dirección web donde inicias sesión.",
+    },
+    "connect.prompt_default": {
+        "en": "Type 1, 2 or 3 and press Enter [{default}]: ",
+        "es": "Escribe 1, 2 o 3 y presiona Enter [{default}]: ",
+    },
+    "connect.prompt_keep": {
+        "en": "Type 1, 2 or 3, or Enter to keep it: ",
+        "es": "Escribe 1, 2 o 3, o Enter para dejarla como está: ",
+    },
+    "connect.retype": {"en": "Please type 1, 2 or 3.", "es": "Escribe 1, 2 o 3."},
+    "login.signed_in": {
+        "en": "Signed in. This team has {n} devices. Token saved to {where}.",
+        "es": "Sesión iniciada. Este team tiene {n} dispositivos. Token guardado en {where}.",
+    },
+    "login.sandbox": {
+        "en": "Signed in to the sandbox team. It has {n} devices. Token saved to {where}.\n"
+        "Only v0.2 changes a person approves use this sign-in; the heartbeat never loads it.",
+        "es": "Sesión iniciada en el team de pruebas. Tiene {n} dispositivos. Token guardado en {where}.\n"
+        "Solo los cambios de la v0.2 que una persona aprueba usan esta sesión; el heartbeat nunca la carga.",
+    },
+    "login.issuer_none_browser": {
+        "en": "Sign-in issuer: no browser sign-in this time; the saved sign-in was used",
+        "es": "Emisor del inicio de sesión: esta vez no hubo inicio de sesión en el navegador; se usó la sesión guardada",
+    },
+    "login.issuer": {"en": "Sign-in issuer: {iss}", "es": "Emisor del inicio de sesión: {iss}"},
+    "login.issuer_none": {
+        "en": "Sign-in issuer: the redirect sent none",
+        "es": "Emisor del inicio de sesión: la redirección no envió ninguno",
+    },
+    "logout.revoked": {
+        "en": "Signed out. Epiphan revoked the token.",
+        "es": "Sesión cerrada. Epiphan revocó el token.",
+    },
+    "logout.no_endpoint": {
+        "en": "Signed out on this machine. Epiphan doesn't offer token revocation, so a copied token works until it "
+        "expires.",
+        "es": "Sesión cerrada en esta máquina. Epiphan no ofrece revocar el token, así que un token copiado "
+        "funciona hasta que expire.",
+    },
+    "logout.failed": {
+        "en": "Signed out on this machine. Epiphan didn't confirm the revocation ({reason}), so a copied token may "
+        "work until it expires.",
+        "es": "Sesión cerrada en esta máquina. Epiphan no confirmó la revocación ({reason}), así que un token "
+        "copiado podría funcionar hasta que expire.",
+    },
+    "logout.done": {"en": "Signed out.", "es": "Sesión cerrada."},
+    "logout.sandbox_prefix": {"en": "Sandbox sign-in: ", "es": "Sesión del team de pruebas: "},
     # --- fleetwatch doctor: row names, then details. OK/WARN/FAIL/INFO stay as they are (exit codes, tests). -----
     "doctor.name.version": {"en": "Version", "es": "Versión"},
     "doctor.name.policy": {"en": "Policy", "es": "Política"},
