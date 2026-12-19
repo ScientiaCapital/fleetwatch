@@ -19,7 +19,7 @@ Un vigilante de solo lectura, siempre activo, para tu flota de Epiphan Edge. Rev
 publica un resumen tranquilo en Slack o Microsoft Teams cuando algo cambia y dice Ready (listo) o Not ready
 (no listo) 30 minutos antes de cada evento programado.
 
-La versión 0.1 solo observa. Fleetwatch nunca llama a una herramienta de escritura: su cliente las rechaza antes de
+En la versión 0.1 el heartbeat solo observa. Nunca llama a una herramienta de escritura: su cliente las rechaza antes de
 que salga cualquier solicitud, y `policy.yaml` solo acepta `autonomy: observe` o `propose` (`propose` es para el asistente opcional de la v0.2, más abajo). El inicio de sesión de Epiphan que
 guarda sí puede escribir, así que usa una cuenta con el mínimo acceso.
 
@@ -141,7 +141,8 @@ FYI: 3 Pearls have little or no local space left. That's normal when recordings 
   de que empiece, una línea más lo dice: `Now not ready (was Ready)` o `Ready now (was Not ready)`.
 - Pon `vertical: events`, `education`, `business`, `courts` o `worship` en `policy.yaml` y cambian las palabras: class,
   meeting, hearing, service.
-- Pon `language: es` y el resumen, las revisiones antes de cada evento y las respuestas de `ask` salen en español. Las
+- Pon `language: es` y el resumen, los hallazgos, las revisiones antes de cada evento, las respuestas de `ask`, `status`,
+  `doctor`, el historial, las notas y los mensajes de `connect`, `login` y `logout` salen en español. Las
   prioridades dicen Arreglar primero, Arreglar pronto y Cuando convenga. Lo que se guarda no cambia, así que cambiar el
   idioma nunca vuelve a publicar nada.
 
@@ -185,8 +186,8 @@ Nothing broken. 2 to look at.
 
 ## Seguridad
 
-Fleetwatch solo lee. No escucha en ningún puerto de red salvo `127.0.0.1`, y solo durante `fleetwatch login` o
-mientras ejecutas `fleetwatch ask --serve`. Solo se conecta hacia afuera, a tu región de Epiphan y a Slack o Teams.
+El heartbeat solo lee. Fleetwatch no escucha en ningún puerto de red salvo `127.0.0.1`, y solo durante `fleetwatch login` o
+mientras ejecutas `fleetwatch ask --serve` o `fleetwatch approve --serve`. Solo se conecta hacia afuera, a tu región de Epiphan y a Slack o Teams.
 Oculta los secretos de cada resultado antes de procesarlo, guardarlo, registrarlo o publicarlo. La ocultación de
 secretos es una barrera real: algunas herramientas de lectura (`get_stream_endpoint`, `get_stream_endpoints`,
 `get_channel_image`) pueden devolver secretos, y solo detecta los formatos que conoce. Trata los nombres de
@@ -246,7 +247,8 @@ La versión 0.1.0 ya está publicada. Las pruebas unitarias y de replay pasan. F
 lectura, contra un team real y una ejecución larga y estable después. El agente no se deja corriendo y la próxima
 ejecución en vivo requiere un inicio de sesión nuevo. Lo que sigue está
 en los hitos [Sprint 2](https://github.com/ScientiaCapital/fleetwatch/milestone/1) y
-[Sprint 3](https://github.com/ScientiaCapital/fleetwatch/milestone/2), incluida una interfaz de voz que aún no
+[Sprint 3](https://github.com/ScientiaCapital/fleetwatch/milestone/2) y el hito
+[v0.2](https://github.com/ScientiaCapital/fleetwatch/milestone/3), incluida una interfaz de voz que aún no
 existe. El asistente opcional que propone cambios para que una persona los apruebe está incluido en la versión 0.1.0, pero
 apagado por defecto, y su conexión al chat sigue en curso. No se ha probado con un team real. No ejecutará acciones
 disruptivas sin supervisión. La protección, la ejecución en seco y la ocultación de secretos se quedan.

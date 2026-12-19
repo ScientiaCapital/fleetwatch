@@ -88,7 +88,8 @@ maintainer's machine, not a Fleetwatch dependency, and nothing in `src/` calls i
 | `src/fleetwatch/assistant.py` | v0.2: Claude reads through the guarded client and can only propose a change |
 | `src/fleetwatch/approve_page.py` | v0.2: the local page where a person approves one proposal at a time |
 | `src/fleetwatch/approve_text.py` | v0.2: the approval page's words (English and Spanish) and its style; data only |
-| `src/fleetwatch/epiphan/executor.py`, `fence.py` | v0.2: the only write path (one approved change, once) and the fence that limits it to sandbox devices |
+| `src/fleetwatch/epiphan/executor.py` | v0.2: the only write path (one approved change, once) |
+| `src/fleetwatch/fence.py` | v0.2: the fence that limits writes to sandbox devices |
 | `src/fleetwatch/epiphan/anonymize.py` | Turns a capture into a shareable replay set (never commit a real capture) |
 | `src/fleetwatch/agents/` | Scanner (what needs attention), readiness (before an event), room state |
 | `src/fleetwatch/heartbeat.py` | One tick: read, diff, post once |
