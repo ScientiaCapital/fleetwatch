@@ -27,7 +27,7 @@ An always-on, read-only watcher for your Epiphan Edge fleet. It checks every roo
 Slack or Microsoft Teams digest when something changes, and says Ready or Not ready 30 minutes before each scheduled
 event.
 
-Version 0.1 is observe-only. Fleetwatch never calls a write tool: its client refuses them before any request
+In version 0.1 the heartbeat is observe-only. It never calls a write tool: its client refuses them before any request
 leaves the machine, and `policy.yaml` accepts only `autonomy: observe` or `propose` (`propose` is for the optional v0.2 assistant, below). The Epiphan sign-in it stores can write, so
 use a least-access account.
 
@@ -46,7 +46,7 @@ use a least-access account.
 | Refuses write tools in code | The client refuses write tools before any request leaves the machine. The stored sign-in can still write, because Epiphan Edge has no read-only sign-in, so use a least-access account. |
 | Built for a Pi or a Mac mini | One-line install as a systemd or launchd service, or Docker. |
 | `fleetwatch doctor` | One line per check: version, policy, guard, redaction, sign-in, state folder, Slack and Teams, network, and service. |
-| English or Spanish | One `language` setting in `policy.yaml` writes the digest, the Ready or Not ready lines, and `ask` answers in Mexican Spanish. |
+| English or Spanish | One `language` setting in `policy.yaml` writes the digest, findings, the Ready or Not ready lines, `ask` answers, `status`, `doctor`, history, notes, and the `connect`, `login` and `logout` lines in Mexican Spanish. |
 | Offline demo | A full heartbeat against a saved sample fleet, or a calm one for a screen in a quiet room. No account, no network. |
 
 ## Install
@@ -205,8 +205,8 @@ Still stuck? Open an [issue](https://github.com/ScientiaCapital/fleetwatch/issue
 
 ## Security
 
-Fleetwatch only reads. It listens on no network port except `127.0.0.1`, and only during `fleetwatch login` or while
-you run `fleetwatch ask --serve`. It talks only outward, to your Epiphan region and to Slack or Teams. It redacts every tool result before it parses,
+The heartbeat only reads. Fleetwatch listens on no network port except `127.0.0.1`, and only during `fleetwatch login` or while
+you run `fleetwatch ask --serve` or `fleetwatch approve --serve`. It talks only outward, to your Epiphan region and to Slack or Teams. It redacts every tool result before it parses,
 stores, logs, or posts it. Redaction is a real boundary: some read tools (`get_stream_endpoint`,
 `get_stream_endpoints`, `get_channel_image`) can return secrets, and it only catches the shapes it knows. It treats
 device and event names as untrusted data. The OAuth token refreshes itself and
@@ -214,7 +214,8 @@ is kept in the macOS Keychain, encrypted with `systemd-creds`, or in a mode `600
 
 Epiphan Edge has no read-only sign-in: the token can do whatever the Edge account can in that team. Fleetwatch never
 uses that power, because the guard refuses every write tool, but a stolen token could. So sign in with a dedicated
-account that has the least access that still sees the rooms you watch, and treat the token like a password.
+account that has the least access that still sees the rooms you watch, and treat the token like a password. The optional
+v0.2 executor is the only separate write path: it runs one approved change, once, on the sandbox team only.
 `fleetwatch doctor` reminds you whenever a sign-in is stored.
 
 The [trust model](SECURITY.md#trust-model), what is in and out of scope, and known limits are in
@@ -278,7 +279,8 @@ and feature requests go in [issues](https://github.com/ScientiaCapital/fleetwatc
 Version 0.1.0 is released. Unit and replay tests pass. Fleetwatch has made one live, read-only run against a real
 team and a long steady run after it. The agent isn't left running, and the next live run needs a fresh sign-in. What's next is in the
 [Sprint 2](https://github.com/ScientiaCapital/fleetwatch/milestone/1) and
-[Sprint 3](https://github.com/ScientiaCapital/fleetwatch/milestone/2) milestones, including a voice interface that
+[Sprint 3](https://github.com/ScientiaCapital/fleetwatch/milestone/2) milestones and the
+[v0.2](https://github.com/ScientiaCapital/fleetwatch/milestone/3) milestone, including a voice interface that
 isn't built yet. The optional assistant that proposes changes for a person to approve is included in 0.1.0 but off by default, and
 chat wiring is still in progress. It's untested against a real team. It won't run disruptive actions unattended. The
 guard, the dry run, and the redaction stay.

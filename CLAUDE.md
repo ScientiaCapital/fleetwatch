@@ -44,11 +44,11 @@ write lists but none can be proposed; the fence they need is designed in `docs/d
 notes, `status`, `doctor`, and the `connect`, `login` and `logout` lines in Spanish (`src/fleetwatch/i18n.py`). Still
 English: the one-line notes from `digest`, `sweep` and `approve`, the sandbox refusal lines, CLI help and errors, and the
 licensing footer. The approve page follows the browser's language.
-`scripts/redact_loop/` is a local, human-gated loop that scores `redact.py`; its dev set holds three leaking shapes
-(escaped `https:\/\/` credentials, a fullwidth colon in a quoted key, a tableless `password | value`). Closing them needs
-a hidden gate set kept outside the repo, which doesn't exist yet.
+`scripts/redact_loop/` is a local, human-gated loop that scores `redact.py`; its dev set holds 25 cases and three
+leaking shapes (escaped `https:\/\/` credentials, a fullwidth colon in a quoted key, a tableless `password | value`)
+that leave its score at 5. Closing them needs a hidden gate set kept outside the repo, which doesn't exist yet.
 
 Open: #13 (what `iss` the sign-in reports), #15 installer on a real Pi 5 and Mac mini, #25 voice (not built), #82 local
-model, #59 (a read-only sign-in scope, waiting on Epiphan), #174 (a signed Keychain helper; until then Fleetwatch runs
-as its own macOS user, `docs/mac-mini.md`). The sprint plan and event notes are kept on the maintainer's machine, not in
-this public repo; `planning/` is gitignored.
+model, #59 (a read-only sign-in scope, waiting on Epiphan), #85 (the v0.2 assistant, tracked and not proven against a
+real team), #174 (a signed Keychain helper; until then Fleetwatch runs as its own macOS user, `docs/mac-mini.md`). The
+sprint plan and event notes are kept on the maintainer's machine, not in this public repo; `planning/` is gitignored.
