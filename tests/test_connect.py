@@ -86,7 +86,7 @@ def world(monkeypatch, tmp_path: Path):
 
     w = SimpleNamespace(signed_in=False, devices=12, fail_login=None, read_works=True, calls=[])
 
-    async def login(settings, sandbox=False):
+    async def login(settings, sandbox=False, lang="en"):
         w.calls.append(("login", settings.epiphan_mcp_url))
         if w.fail_login:
             raise w.fail_login
@@ -99,7 +99,7 @@ def world(monkeypatch, tmp_path: Path):
             raise RuntimeError("Sign-in expired")
         return w.devices
 
-    def logout(settings, sandbox=False):
+    def logout(settings, sandbox=False, lang="en"):
         w.calls.append(("logout", settings.epiphan_mcp_url))
         w.signed_in = False
         return "Signed out on this machine."
@@ -114,8 +114,8 @@ def world(monkeypatch, tmp_path: Path):
     return w
 
 
-def _connect(w, *typed, region=None):
-    asyncio.run(cli._connect(w.settings, region, ask=_answers(*typed), env_path=w.env))
+def _connect(w, *typed, region=None, lang="en"):
+    asyncio.run(cli._connect(w.settings, region, ask=_answers(*typed), env_path=w.env, lang=lang))
 
 
 def test_first_run_picks_a_region_signs_in_and_says_what_to_do_next(world, capsys):

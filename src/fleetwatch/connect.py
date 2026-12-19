@@ -9,11 +9,14 @@ import re
 from collections.abc import Callable
 from pathlib import Path
 
+from fleetwatch.i18n import t
+
 REGIONS = {
     "na": ("North America", "https://go.epiphan.cloud/mcp"),
     "eu": ("Europe", "https://eu.epiphan.cloud/mcp"),
     "au": ("Australia", "https://au.epiphan.cloud/mcp"),
 }
+_NAMES_ES = {"na": "Norteamérica", "eu": "Europa"}  # Australia is the same word in both
 _URL_KEY = "FLEETWATCH_EPIPHAN_MCP_URL"
 _URL_LINE = re.compile(rf"^{_URL_KEY}\s*=.*$", re.MULTILINE)
 
@@ -24,17 +27,21 @@ def region_of(url: str) -> str | None:
     return next((key for key, (_, known) in REGIONS.items() if known == url), None)
 
 
-def choose_region(current: str, ask: Callable[[str], str], say: Callable[..., None]) -> str:
+def region_name(key: str, lang: str = "en") -> str:
+    return _NAMES_ES.get(key, REGIONS[key][0]) if lang == "es" else REGIONS[key][0]
+
+
+def choose_region(current: str, ask: Callable[[str], str], say: Callable[..., None], lang: str = "en") -> str:
     """Ask which Epiphan region the account is on and return that server's URL.
 
     Enter keeps the current address, including a custom one. With no keyboard (a script, a closed stdin) it also
     keeps the current address."""
-    say("Where is your Epiphan Edge account? Check the web address you sign in at.")
-    for i, (_, (name, url)) in enumerate(REGIONS.items(), 1):
-        say(f"  {i}) {name:<14}({url.split('/')[2]})")
+    say(t(lang, "connect.where"))
+    for i, (key, (_, url)) in enumerate(REGIONS.items(), 1):
+        say(f"  {i}) {region_name(key, lang):<14}({url.split('/')[2]})")
     keep = region_of(current)
     default = list(REGIONS).index(keep) + 1 if keep else None
-    prompt = f"Type 1, 2 or 3 and press Enter [{default}]: " if default else "Type 1, 2 or 3, or Enter to keep it: "
+    prompt = t(lang, "connect.prompt_default", default=default) if default else t(lang, "connect.prompt_keep")
     while True:
         try:
             typed = ask(prompt).strip()
@@ -44,7 +51,7 @@ def choose_region(current: str, ask: Callable[[str], str], say: Callable[..., No
             return current
         if typed in ("1", "2", "3"):
             return list(REGIONS.values())[int(typed) - 1][1]
-        say("Please type 1, 2 or 3.")
+        say(t(lang, "connect.retype"))
 
 
 def set_env_url(path: Path, url: str) -> None:

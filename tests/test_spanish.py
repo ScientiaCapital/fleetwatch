@@ -276,3 +276,71 @@ def test_status_check_in_spanish():
         False,
         "Último heartbeat hace 10 min; se espera uno cada 3 min",
     )
+
+
+# --- stage 4: connect, login and logout follow the policy language -----------------------------------------------
+def test_connect_in_spanish_keeps_commands_and_urls_as_typed(tmp_path, monkeypatch, capsys):
+    import asyncio
+    from types import SimpleNamespace
+
+    from fleetwatch import cli, connect
+    from fleetwatch.config import Settings
+
+    na = connect.REGIONS["na"][1]
+
+    async def login(settings, sandbox=False, lang="en"):
+        return 12
+
+    monkeypatch.setattr(cli, "_login", login)
+    monkeypatch.setattr(cli, "_signed_in", lambda settings: False)
+    env = tmp_path / ".env"
+    env.write_text(f"FLEETWATCH_EPIPHAN_MCP_URL={na}\n")
+    settings = Settings(_env_file=None, epiphan_mcp_url=na)
+    asyncio.run(cli._connect(settings, None, ask=lambda _p="": "2", env_path=env, lang="es"))
+    out = capsys.readouterr().out
+    for want in (
+        "Paso 1 de 3: Tu región",
+        "1) Norteamérica",
+        "2) Europa",
+        "Paso 2 de 3: Inicia sesión",
+        "Paso 3 de 3: Verificación",
+        "Conectado. Tu team tiene 12 dispositivos.",
+        "fleetwatch digest",
+        "fleetwatch doctor",
+        "deploy/install.sh",
+        "docs/sign-in.md",
+    ):
+        assert want in out, want
+    for english in ("Step 1", "Where is your", "Connected.", "Tip:", "Next:"):
+        assert english not in out, english
+    assert SimpleNamespace  # (kept import minimal)
+
+
+def test_logout_in_spanish_for_every_outcome():
+    from fleetwatch import cli
+    from fleetwatch.epiphan import auth
+
+    class Store:
+        def clear(self):
+            pass
+
+    def run(outcome, reason=""):
+        async def revoke(store):
+            return auth.Revocation(outcome, reason)
+
+        import unittest.mock as m
+
+        with m.patch.object(auth, "revoke_tokens", revoke):
+            return cli._logout_store(Store(), "es")
+
+    assert run("revoked") == "Sesión cerrada. Epiphan revocó el token."
+    assert "no ofrece revocar el token" in run("no_endpoint")
+    assert "no confirmó la revocación (HTTP 503)" in run("failed", "HTTP 503")
+    assert run("other") == "Sesión cerrada."
+
+
+def test_issuer_line_in_spanish():
+    from fleetwatch import cli
+
+    assert cli._issuer_line(None, "es").startswith("Emisor del inicio de sesión: esta vez no hubo")
+    assert cli._issuer_line(None, "en").startswith("Sign-in issuer: no browser")
