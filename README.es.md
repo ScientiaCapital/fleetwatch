@@ -195,10 +195,11 @@ dispositivos y eventos como datos no confiables. El token de OAuth se renueva so
 cifrado con `systemd-creds` o en un archivo con permisos `600`.
 
 Epiphan Edge no tiene un inicio de sesión de solo lectura: el token puede hacer todo lo que la cuenta de Edge puede
-hacer en ese team. Fleetwatch nunca usa ese poder, porque la protección rechaza toda herramienta de
-escritura, pero un token robado sí podría. Así que inicia sesión con una cuenta dedicada que tenga el mínimo acceso
-que aún vea las salas que vigilas, y trata el token como una contraseña. `fleetwatch doctor` te lo recuerda siempre
-que hay una sesión guardada.
+hacer en ese team. Fleetwatch nunca usa ese poder, porque la protección rechaza toda herramienta de escritura, pero un
+token robado sí podría. Así que inicia sesión con una cuenta dedicada que tenga el mínimo acceso que aún vea las salas
+que vigilas, y trata el token como una contraseña. El ejecutor opcional de la v0.2 es la única otra vía de escritura:
+ejecuta un cambio aprobado, una sola vez, y solo en el team del sandbox. `fleetwatch doctor` te lo recuerda siempre que
+hay una sesión guardada.
 
 El [modelo de confianza](SECURITY.md#trust-model), qué está dentro y fuera del alcance y los límites conocidos están
 en [SECURITY.md](SECURITY.md) (en inglés). Reporta vulnerabilidades en privado por medio de los

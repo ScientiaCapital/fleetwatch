@@ -213,9 +213,9 @@ device and event names as untrusted data. The OAuth token refreshes itself and
 is kept in the macOS Keychain, encrypted with `systemd-creds`, or in a mode `600` file.
 
 Epiphan Edge has no read-only sign-in: the token can do whatever the Edge account can in that team. Fleetwatch never
-uses that power, because the guard refuses every write tool, but a stolen token could. The optional v0.2 executor is the
-only separate write path: it runs one approved change, once, on the sandbox team only. So sign in with a dedicated
-account that has the least access that still sees the rooms you watch, and treat the token like a password.
+uses that power, because the guard refuses every write tool, but a stolen token could. So sign in with a dedicated
+account that has the least access that still sees the rooms you watch, and treat the token like a password. The optional
+v0.2 executor is the only separate write path: it runs one approved change, once, on the sandbox team only.
 `fleetwatch doctor` reminds you whenever a sign-in is stored.
 
 The [trust model](SECURITY.md#trust-model), what is in and out of scope, and known limits are in
